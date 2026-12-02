@@ -1,0 +1,47 @@
+{
+  "workers": [
+    "balloon.json",
+    "bell.json",
+    "billboard.json",
+    "camp.json",
+    "cinema.json",
+    "crane.json",
+    "crystal.json",
+    "ferris.json",
+    "forge.json",
+    "fountain.json",
+    "hive.json",
+    "hourglass.json",
+    "market.json",
+    "mine.json",
+    "pagoda.json",
+    "press.json",
+    "pumpjack.json",
+    "radio.json",
+    "reactor.json",
+    "rocket.json",
+    "saucer.json",
+    "scales.json",
+    "silo.json",
+    "solar.json",
+    "studio.json",
+    "treasury.json",
+    "turbine.json",
+    "watchtower.json"
+  ],
+  "bases": [
+    "gate.json",
+    "grove.json",
+    "keep.json",
+    "needle.json",
+    "pagoda.json",
+    "rotunda.json",
+    "ziggurat.json"
+  ],
+  "hq": [
+    "castle.json",
+    "harbour.json",
+    "pyramids.json",
+    "spaceport.json"
+  ]
+}

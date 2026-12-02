@@ -1,0 +1,21 @@
+{
+	"author": "dispatcher-build",
+	"id": "scales",
+	"kind": "worker",
+	"label": "Scales",
+	"hint": "Its scales tip while it works",
+	"group": "Research and writing",
+	"parts": [
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.04,0], "s": [0.44,0.08,0.44] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0,0.12,0], "s": [0.32,0.08,0.32] },
+		{ "shape": "lathe", "mat": "wall", "p": [0,0.16,0], "points": [[0,0],[0.09,0],[0.05,0.07],[0.035,0.8],[0.06,0.86],[0,0.9]] },
+		{ "shape": "ball", "mat": "gold", "p": [0,1.1,0], "s": 0.045 },
+		{ "p": [0,1,0], "anim": {"type": "sway", "axis": "z", "speed": 1.8, "amount": 9}, "parts": [
+			{ "shape": "roundBox", "mat": "accent", "s": [0.84,0.035,0.045] },
+			{ "shape": "cylinder", "mat": "stone", "p": [-0.39,-0.15,0], "s": [0.006,0.3,0.006] },
+			{ "shape": "cylinder", "mat": "stone", "p": [0.39,-0.15,0], "s": [0.006,0.3,0.006] },
+			{ "shape": "bowl", "mat": "gold", "p": [-0.39,-0.35,0], "s": 0.15 },
+			{ "shape": "bowl", "mat": "gold", "p": [0.39,-0.35,0], "s": 0.15 }
+		] }
+	]
+}

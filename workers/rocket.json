@@ -1,0 +1,23 @@
+{
+	"author": "dispatcher-build",
+	"id": "rocket",
+	"kind": "worker",
+	"label": "Launch pad",
+	"hint": "Its rocket lifts off the pad while it works",
+	"group": "Building and code",
+	"parts": [
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.03,0], "s": [0.5,0.06,0.5] },
+		{ "shape": "box", "mat": "stone", "p": [-0.3,0.46,0], "s": [0.05,0.82,0.05] },
+		{ "shape": "box", "mat": "stone", "p": [-0.2,0.62,0], "s": [0.2,0.03,0.03] },
+		{ "shape": "ball", "mat": "lamp", "p": [-0.3,0.9,0], "s": 0.035, "shadow": false },
+		{ "p": [0.05,0.16,0], "anim": {"type": "bob", "speed": 2, "distance": 0.05}, "parts": [
+			{ "shape": "lathe", "mat": "wall", "points": [[0,0],[0.11,0],[0.15,0.16],[0.15,0.6],[0,0.6]] },
+			{ "shape": "cone", "mat": "accent", "p": [0,0.74,0], "s": [0.15,0.28,0.15] },
+			{ "shape": "ring", "mat": "accent", "p": [0,0.32,0], "s": [0.152,0.5,0.152] },
+			{ "shape": "ball", "mat": "window", "p": [0,0.46,0.135], "s": 0.04 },
+			{ "shape": "box", "mat": "accent", "p": [0,0.09,0.05], "s": [0.025,0.2,0.16], "repeat": {"count": 3, "radius": 0.13} },
+			{ "shape": "cone", "mat": "lit", "p": [0,-0.07,0], "s": [0.07,0.16,0.07], "r": [180,0,0], "when": "working", "shadow": false, "anim": {"type": "pulse", "speed": 18, "amount": 0.2} }
+		] },
+		{ "shape": "ball", "mat": "smoke", "p": [0.05,0.08,0], "s": 0.06, "when": "working", "repeat": {"count": 5, "radius": 0.04}, "anim": {"type": "rise", "speed": 0.8, "to": [0,0.03,0.3], "grow": 2.2} }
+	]
+}

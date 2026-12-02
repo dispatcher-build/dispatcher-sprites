@@ -1,0 +1,26 @@
+{
+	"author": "dispatcher-build",
+	"id": "studio",
+	"kind": "worker",
+	"label": "Easel",
+	"hint": "Its brush paints while it works",
+	"group": "Design and media",
+	"parts": [
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.03,0], "s": [0.46,0.06,0.46] },
+		{ "shape": "box", "mat": "stone", "p": [-0.15,0.42,0], "s": [0.03,0.8,0.03], "r": [0,0,-9] },
+		{ "shape": "box", "mat": "stone", "p": [0.15,0.42,0], "s": [0.03,0.8,0.03], "r": [0,0,9] },
+		{ "shape": "box", "mat": "stone", "p": [0,0.4,-0.17], "s": [0.03,0.8,0.03], "r": [-22,0,0] },
+		{ "shape": "box", "mat": "stone", "p": [0,0.3,0.03], "s": [0.5,0.03,0.06] },
+		{ "p": [0,0.56,0.035], "r": [-7,0,0], "parts": [
+			{ "shape": "roundBox", "mat": "accent", "s": [0.56,0.46,0.03] },
+			{ "shape": "roundBox", "mat": "window", "p": [0,0,0.012], "s": [0.48,0.38,0.02] }
+		] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0.3,0.075,0.24], "s": [0.1,0.02,0.08] },
+		{ "shape": "ball", "mat": "accent", "p": [0.27,0.09,0.25], "s": 0.022 },
+		{ "shape": "ball", "mat": "gold", "p": [0.33,0.09,0.22], "s": 0.022 },
+		{ "p": [0.16,0.56,0.16], "r": [-60,0,0], "anim": [{"type": "bob", "axis": "x", "speed": 3, "distance": 0.1},{"type": "bob", "axis": "y", "speed": 5, "distance": 0.04}], "parts": [
+			{ "shape": "box", "mat": "stone", "s": [0.02,0.22,0.02], "r": [0,0,-30] },
+			{ "shape": "ball", "mat": "accent", "p": [-0.055,0.1,0], "s": 0.028 }
+		] }
+	]
+}

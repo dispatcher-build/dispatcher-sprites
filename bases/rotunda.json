@@ -1,0 +1,41 @@
+{
+	"author": "dispatcher-build",
+	"id": "rotunda",
+	"kind": "base",
+	"label": "Rotunda",
+	"hint": "A domed hall ringed with columns",
+	"parts": [
+		{ "shape": "lathe", "mat": "stone", "points": [[0,0],[0.84,0],[0.8,0.14],[0,0.14]] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.19,0], "s": [0.76,0.1,0.76] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0,0.62,0], "s": [0.5,0.78,0.5] },
+		{ "shape": "cylinder", "mat": "window", "p": [0,0.6,0], "s": [0.505,0.26,0.505] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0,0.62,0], "s": [0.045,0.78,0.045], "repeat": {"count": 12, "radius": 0.66} },
+		{ "shape": "cylinder", "mat": "stone", "p": [0,1.05,0], "s": [0.74,0.09,0.74] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0,1.24,0], "s": [0.5,0.3,0.5], "maxLevel": 1 },
+		{ "shape": "dome", "mat": "accent", "p": [0,1.38,0], "s": [0.5,0.46,0.5], "maxLevel": 1 },
+		{ "p": [0,0,0], "minLevel": 2, "parts": [
+			{ "shape": "cylinder", "mat": "wall", "p": [0,1.38,0], "s": [0.5,0.58,0.5] },
+			{ "shape": "cylinder", "mat": "window", "p": [0,1.4,0], "s": [0.505,0.14,0.505] },
+			{ "shape": "ring", "mat": "accent", "p": [0,1.67,0], "s": [0.53,1.3,0.53] },
+			{ "shape": "dome", "mat": "accent", "p": [0,1.67,0], "s": [0.5,0.5,0.5] }
+		] },
+		{ "shape": "cylinder", "mat": "clear", "p": [0,1.9400000000000002,0], "s": [0.1,0.2,0.1], "minLevel": 1, "maxLevel": 1, "shadow": false },
+		{ "shape": "ball", "mat": "window", "p": [0,1.9400000000000002,0], "s": 0.055, "minLevel": 1, "maxLevel": 1, "shadow": false },
+		{ "shape": "dome", "mat": "accent", "p": [0,2.04,0], "s": [0.12,0.11,0.12], "minLevel": 1, "maxLevel": 1 },
+		{ "shape": "cylinder", "mat": "clear", "p": [0,2.27,0], "s": [0.1,0.2,0.1], "minLevel": 2, "maxLevel": 3, "shadow": false },
+		{ "shape": "ball", "mat": "window", "p": [0,2.27,0], "s": 0.055, "minLevel": 2, "maxLevel": 3, "shadow": false },
+		{ "shape": "dome", "mat": "accent", "p": [0,2.37,0], "s": [0.12,0.11,0.12], "minLevel": 2, "maxLevel": 3 },
+		{ "p": [0,0,0], "minLevel": 3, "repeat": {"count": 4, "radius": 0.74, "start": 45}, "parts": [
+			{ "shape": "cylinder", "mat": "wall", "p": [0,0.36,0], "s": [0.09,0.44,0.09] },
+			{ "shape": "ball", "mat": "gold", "p": [0,0.64,0], "s": 0.07 }
+		] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0,2.3,0], "s": [0.012,0.6,0.012], "maxLevel": 1 },
+		{ "p": [0,2.58,0], "maxLevel": 1, "anim": {"type": "sway", "axis": "y", "speed": 2.4, "amount": 20}, "parts": [
+			{ "shape": "flag", "mat": "accent", "s": 0.42 }
+		] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0,2.63,0], "s": [0.012,0.6,0.012], "minLevel": 2 },
+		{ "p": [0,2.91,0], "minLevel": 2, "anim": {"type": "sway", "axis": "y", "speed": 2.4, "amount": 20}, "parts": [
+			{ "shape": "flag", "mat": "accent", "s": 0.42 }
+		] }
+	]
+}

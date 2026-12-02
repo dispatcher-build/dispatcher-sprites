@@ -1,0 +1,19 @@
+{
+	"author": "dispatcher-build",
+	"id": "hive",
+	"kind": "worker",
+	"label": "Beehive",
+	"hint": "Its bees circle while it works",
+	"group": "Just for fun",
+	"parts": [
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.05,0], "s": [0.32,0.1,0.32] },
+		{ "shape": "lathe", "mat": "accent", "points": [[0,0.1],[0.26,0.1],[0.31,0.22],[0.31,0.36],[0.25,0.52],[0.14,0.64],[0,0.68]] },
+		{ "shape": "ring", "mat": "stone", "p": [0,0.22,0], "s": [0.312,0.5,0.312] },
+		{ "shape": "ring", "mat": "stone", "p": [0,0.36,0], "s": [0.312,0.5,0.312] },
+		{ "shape": "ring", "mat": "stone", "p": [0,0.52,0], "s": [0.252,0.5,0.252] },
+		{ "shape": "ball", "mat": "dark", "p": [0,0.24,0.29], "s": [0.06,0.06,0.03] },
+		{ "shape": "ball", "mat": "gold", "p": [0,0.5,0], "s": 0.03, "when": "working", "shadow": false, "anim": {"type": "orbit", "speed": 2.6, "radius": 0.42} },
+		{ "shape": "ball", "mat": "gold", "p": [0,0.72,0], "s": 0.03, "when": "working", "shadow": false, "phase": 0.4, "anim": {"type": "orbit", "speed": -2.1, "radius": 0.3} },
+		{ "shape": "ball", "mat": "gold", "p": [0,0.3,0], "s": 0.03, "when": "working", "shadow": false, "phase": 0.7, "anim": {"type": "orbit", "speed": 3.1, "radius": 0.46} }
+	]
+}

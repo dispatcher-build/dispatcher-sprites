@@ -1,0 +1,34 @@
+{
+	"author": "dispatcher-build",
+	"id": "gate",
+	"kind": "base",
+	"label": "Ring gate",
+	"hint": "A great ring that turns while its workers run",
+	"parts": [
+		{ "shape": "lathe", "mat": "stone", "points": [[0,0],[0.84,0],[0.8,0.14],[0,0.14]] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0,0.22,0], "s": [0.6,0.16,0.6] },
+		{ "shape": "cylinder", "mat": "window", "p": [0,0.22,0], "s": [0.605,0.05,0.605] },
+		{ "shape": "roundBox", "mat": "wall", "p": [-0.52,0.5,0], "s": [0.2,0.5,0.3] },
+		{ "shape": "roundBox", "mat": "wall", "p": [0.52,0.5,0], "s": [0.2,0.5,0.3] },
+		{ "shape": "roundBox", "mat": "accent", "p": [-0.52,0.77,0], "s": [0.24,0.06,0.34] },
+		{ "shape": "roundBox", "mat": "accent", "p": [0.52,0.77,0], "s": [0.24,0.06,0.34] },
+		{ "p": [0,1.25,0], "parts": [
+			{ "shape": "torus", "mat": "wall", "s": [0.86,0.86,1.6] },
+			{ "anim": {"type": "spin", "axis": "z", "speed": 0.8}, "parts": [
+				{ "shape": "torus", "mat": "accent", "s": [0.72,0.72,0.9] },
+				{ "shape": "ball", "mat": "gold", "p": [0,0.72,0], "s": 0.06 },
+				{ "shape": "ball", "mat": "gold", "p": [0,-0.72,0], "s": 0.06 },
+				{ "shape": "ball", "mat": "gold", "p": [0.72,0,0], "s": 0.06 },
+				{ "shape": "ball", "mat": "gold", "p": [-0.72,0,0], "s": 0.06 }
+			] },
+			{ "minLevel": 2, "anim": {"type": "spin", "axis": "z", "speed": -1.2}, "parts": [
+				{ "shape": "torus", "mat": "stone", "s": [0.56,0.56,0.7] },
+				{ "shape": "ball", "mat": "gold", "p": [0.56,0,0], "s": 0.05 },
+				{ "shape": "ball", "mat": "gold", "p": [-0.56,0,0], "s": 0.05 }
+			] },
+			{ "shape": "ball", "mat": "lamp", "s": 0.16, "shadow": false, "anim": {"type": "pulse", "speed": 2, "amount": 0.08} },
+			{ "shape": "ball", "mat": "clear", "s": 0.26, "shadow": false, "minLevel": 3 },
+			{ "shape": "ball", "mat": "gold", "s": 0.04, "minLevel": 3, "repeat": {"count": 3}, "anim": {"type": "orbit", "speed": 1.6, "radius": 0.36} }
+		] }
+	]
+}

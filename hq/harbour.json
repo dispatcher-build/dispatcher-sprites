@@ -1,0 +1,66 @@
+{
+	"author": "dispatcher-build",
+	"id": "harbour",
+	"kind": "hq",
+	"label": "Harbour",
+	"hint": "A great lighthouse over the docks",
+	"parts": [
+		{ "shape": "lathe", "mat": "stone", "points": [[0,0],[0.86,0],[0.82,0.16],[0,0.16]] },
+		{ "shape": "lathe", "mat": "wall", "p": [0,0.16,0], "points": [[0,0],[0.52,0],[0.44,0.22],[0.3,2.6],[0,2.6]] },
+		{ "shape": "lathe", "mat": "accent", "p": [0,0.16,0], "points": [[0.398,0.9],[0.37,1.3]] },
+		{ "shape": "lathe", "mat": "accent", "p": [0,0.16,0], "points": [[0.345,1.75],[0.318,2.15]] },
+		{ "shape": "roundBox", "mat": "dark", "p": [0,0.42,0.44], "s": [0.18,0.36,0.06] },
+		{ "shape": "roundBox", "mat": "window", "p": [0,1.2,0.385], "s": [0.09,0.2,0.04] },
+		{ "shape": "roundBox", "mat": "window", "p": [0,2.3,0.325], "s": [0.08,0.18,0.04] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0,2.8,0], "s": [0.42,0.08,0.42] },
+		{ "shape": "ring", "mat": "accent", "p": [0,2.9,0], "s": [0.4,0.8,0.4] },
+		{ "shape": "cylinder", "mat": "clear", "p": [0,3.1,0], "s": [0.2,0.44,0.2], "shadow": false },
+		{ "shape": "ball", "mat": "window", "p": [0,3.1,0], "s": 0.11, "shadow": false },
+		{ "shape": "dome", "mat": "accent", "p": [0,3.32,0], "s": [0.26,0.22,0.26] },
+		{ "shape": "ball", "mat": "accent", "p": [0,3.58,0], "s": 0.05 },
+		{ "p": [0,3.1,0], "when": "working", "anim": {"type": "spin", "speed": 0.9}, "parts": [
+			{ "shape": "beam", "mat": "beam", "s": [1.7,0.7,0.7] },
+			{ "shape": "beam", "mat": "beam", "s": [1.7,0.7,0.7], "r": [0,180,0] }
+		] },
+		{ "shape": "roundBox", "mat": "wall", "p": [0.54,0.34,0.34], "s": [0.34,0.32,0.3] },
+		{ "shape": "wedge", "mat": "accent", "p": [0.54,0.5,0.34], "s": [0.4,0.2,0.34] }
+	],
+	"districts": [
+		[
+			{ "shape": "cylinder", "mat": "stone", "p": [0,0.04,0], "s": [0.52,0.08,0.52] },
+			{ "shape": "box", "mat": "wall", "p": [0,0.28,-0.04], "s": [0.7,0.4,0.44] },
+			{ "shape": "wedge", "mat": "accent", "p": [0,0.48,-0.04], "s": [0.76,0.22,0.48], "r": [0,90,0] },
+			{ "shape": "box", "mat": "window", "p": [0,0.22,0.182], "s": [0.2,0.26,0.02] },
+			{ "shape": "roundBox", "mat": "wall", "p": [0.26,0.14,0.32], "s": [0.14,0.12,0.14] },
+			{ "shape": "roundBox", "mat": "accent", "p": [0.1,0.13,0.36], "s": [0.12,0.1,0.12] }
+		],
+		[
+			{ "shape": "cylinder", "mat": "stone", "p": [0,0.04,0], "s": [0.52,0.08,0.52] },
+			{ "shape": "cylinder", "mat": "glass", "p": [0,0.085,0], "s": [0.5,0.02,0.5] },
+			{ "p": [0,0.1,0], "anim": [{"type": "bob", "speed": 1.4, "distance": 0.015},{"type": "sway", "axis": "x", "speed": 1.1, "amount": 4}], "parts": [
+				{ "shape": "vault", "mat": "wall", "p": [0,0.2,0], "s": [0.74,0.2,0.17], "r": [180,0,0] },
+				{ "shape": "box", "mat": "stone", "p": [0,0.21,0], "s": [0.74,0.03,0.34] },
+				{ "shape": "roundBox", "mat": "wall", "p": [-0.2,0.3,0], "s": [0.18,0.16,0.2] },
+				{ "shape": "cylinder", "mat": "stone", "p": [0.08,0.6,0], "s": [0.012,0.76,0.012] },
+				{ "shape": "wedge", "mat": "wall", "p": [0.2,0.3,0], "s": [0.22,0.6,0.02] },
+				{ "p": [0.08,0.98,0], "parts": [
+					{ "shape": "flag", "mat": "accent", "s": 0.16 }
+				] }
+			] }
+		],
+		[
+			{ "shape": "cylinder", "mat": "stone", "p": [0,0.04,0], "s": [0.52,0.08,0.52] },
+			{ "shape": "cylinder", "mat": "stone", "p": [-0.1,0.56,0], "s": [0.06,0.96,0.06], "sides": 4 },
+			{ "shape": "roundBox", "mat": "wall", "p": [-0.1,1.06,0], "s": [0.18,0.14,0.18] },
+			{ "p": [-0.1,1.15,0], "r": [0,-30,0], "anim": {"type": "sway", "axis": "y", "speed": 0.5, "amount": 35}, "parts": [
+				{ "shape": "box", "mat": "accent", "p": [0.2,0.02,0], "s": [0.8,0.04,0.04] },
+				{ "shape": "roundBox", "mat": "stone", "p": [-0.16,0,0], "s": [0.12,0.1,0.1] },
+				{ "shape": "cylinder", "mat": "dark", "p": [0.46,-0.2,0], "s": [0.005,0.4,0.005] },
+				{ "shape": "roundBox", "mat": "accent", "p": [0.46,-0.44,0], "s": [0.2,0.12,0.12] }
+			] },
+			{ "shape": "roundBox", "mat": "wall", "p": [0.22,0.14,0.2], "s": [0.26,0.12,0.14] },
+			{ "shape": "roundBox", "mat": "accent", "p": [0.22,0.26,0.2], "s": [0.26,0.12,0.14] },
+			{ "shape": "roundBox", "mat": "wall", "p": [0.2,0.14,-0.2], "s": [0.26,0.12,0.14] }
+		]
+	]
+}

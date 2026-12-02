@@ -1,0 +1,21 @@
+{
+	"author": "dispatcher-build",
+	"id": "silo",
+	"kind": "worker",
+	"label": "Silo",
+	"hint": "Grain climbs its lift while it works",
+	"group": "Data and moving things",
+	"parts": [
+		{ "shape": "roundBox", "mat": "stone", "p": [0,0.025,0], "s": [0.9,0.05,0.6] },
+		{ "shape": "cylinder", "mat": "wall", "p": [-0.16,0.44,-0.04], "s": [0.21,0.8,0.21] },
+		{ "shape": "dome", "mat": "accent", "p": [-0.16,0.84,-0.04], "s": [0.21,0.16,0.21] },
+		{ "shape": "ring", "mat": "stone", "p": [-0.16,0.3,-0.04], "s": [0.213,0.4,0.213] },
+		{ "shape": "ring", "mat": "stone", "p": [-0.16,0.58,-0.04], "s": [0.213,0.4,0.213] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0.22,0.32,0.06], "s": [0.16,0.56,0.16] },
+		{ "shape": "dome", "mat": "accent", "p": [0.22,0.6,0.06], "s": [0.16,0.12,0.16] },
+		{ "shape": "roundBox", "mat": "window", "p": [0.22,0.2,0.215], "s": [0.08,0.12,0.02] },
+		{ "shape": "box", "mat": "stone", "p": [0.03,0.62,0.02], "s": [0.5,0.03,0.05], "r": [0,0,-34] },
+		{ "shape": "ball", "mat": "gold", "p": [0.2,0.52,0.06], "s": 0.025, "when": "working", "repeat": {"count": 3}, "anim": {"type": "rise", "speed": 0.9, "to": [-0.34,0.23,-0.06]} },
+		{ "shape": "ball", "mat": "lamp", "p": [-0.16,1.02,-0.04], "s": 0.03, "shadow": false }
+	]
+}

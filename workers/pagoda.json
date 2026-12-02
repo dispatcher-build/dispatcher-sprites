@@ -1,0 +1,25 @@
+{
+	"author": "dispatcher-build",
+	"id": "pagoda",
+	"kind": "worker",
+	"label": "Pagoda",
+	"hint": "Its lanterns sway while it works",
+	"group": "Just for fun",
+	"parts": [
+		{ "shape": "box", "mat": "stone", "p": [0,0.04,0], "s": [0.72,0.08,0.72] },
+		{ "shape": "box", "mat": "wall", "p": [0,0.2,0], "s": [0.44,0.24,0.44] },
+		{ "shape": "roundBox", "mat": "window", "p": [0,0.19,0.222], "s": [0.12,0.16,0.02] },
+		{ "shape": "cone", "mat": "accent", "p": [0,0.4,0], "s": [0.5,0.16,0.5], "sides": 4 },
+		{ "shape": "box", "mat": "wall", "p": [0,0.52,0], "s": [0.32,0.2,0.32] },
+		{ "shape": "roundBox", "mat": "window", "p": [0,0.52,0.162], "s": [0.1,0.1,0.02] },
+		{ "shape": "cone", "mat": "accent", "p": [0,0.69,0], "s": [0.38,0.14,0.38], "sides": 4 },
+		{ "shape": "box", "mat": "wall", "p": [0,0.8,0], "s": [0.22,0.16,0.22] },
+		{ "shape": "cone", "mat": "accent", "p": [0,0.98,0], "s": [0.28,0.2,0.28], "sides": 4 },
+		{ "shape": "cylinder", "mat": "gold", "p": [0,1.14,0], "s": [0.012,0.16,0.012] },
+		{ "shape": "ball", "mat": "gold", "p": [0,1.23,0], "s": 0.03 },
+		{ "p": [0,0.34,0], "repeat": {"count": 4, "radius": 0.46, "start": 45}, "anim": {"type": "sway", "axis": "x", "speed": 2.2, "amount": 14}, "parts": [
+			{ "shape": "cylinder", "mat": "stone", "p": [0,-0.03,0], "s": [0.004,0.06,0.004] },
+			{ "shape": "ball", "mat": "window", "p": [0,-0.08,0], "s": 0.035 }
+		] }
+	]
+}

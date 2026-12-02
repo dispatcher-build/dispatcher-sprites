@@ -1,0 +1,205 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dispatcher sprites</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+	:root { --bg: #0a0b0d; --text: #e8e9ec; --dim: #9aa0aa; --line: #2a2d33 }
+	body.light { --bg: #f4f5f7; --text: #16181d; --dim: #5d636e; --line: #d5d8de }
+	html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px system-ui, sans-serif; overflow: hidden }
+	header { position: fixed; inset: 0 0 auto 0; display: flex; gap: 8px; align-items: center; padding: 10px 14px; z-index: 2; flex-wrap: wrap }
+	h1 { font-size: 14px; margin: 0 12px 0 0 }
+	button, input { font: inherit; color: inherit }
+	button { padding: 5px 11px; border-radius: 6px; border: 1px solid var(--line); background: none; cursor: pointer }
+	button.on { background: var(--line) }
+	.gap { width: 10px }
+	canvas { display: block }
+	#labels { position: fixed; inset: 0; pointer-events: none; z-index: 1 }
+	#labels div { position: absolute; transform: translate(-50%, 0); text-align: center; white-space: nowrap }
+	#labels b { display: block; font-weight: 600 }
+	#labels span { color: var(--dim); font-size: 11px }
+</style>
+<body>
+<header>
+	<h1>Sprites</h1>
+	<button data-kind="workers">Workers</button><button data-kind="bases">Bases</button><button data-kind="hq">HQ</button>
+	<span class="gap"></span>
+	<button data-state="running">Working</button><button data-state="idle">Idle</button><button data-state="error">Error</button>
+	<span class="gap"></span>
+	<button data-theme="dark">Dark</button><button data-theme="light">Light</button>
+	<span class="gap"></span>
+	<input id="color" type="color" value="#06b6d4" title="Base colour">
+</header>
+<div id="labels"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.161.0/build/three.module.js", "three/examples/jsm/": "https://unpkg.com/three@0.161.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { buildLook, lookNodes } from './sprite-kit.js'
+
+const query = new URLSearchParams(location.search)
+const view = {
+	kind: query.get('kind') || 'workers',
+	state: query.get('state') || 'running',
+	theme: query.get('theme') || 'dark',
+	color: query.get('color') ? `#${query.get('color')}` : '#06b6d4',
+	only: (query.get('only') || '').split(',').filter(Boolean),
+	cols: Number(query.get('cols')) || 0,
+	level: Number(query.get('level')) || 0,
+	time: query.get('t') === null ? null : Number(query.get('t')),
+}
+
+const PALETTES = {
+	light: { bg: '#f4f5f7', hemiSky: '#e4f1ff', hemiGround: '#6f5f40', hemi: 1.5, sun: '#fff0d4', ground: '#d9d3c3', wall: '#fbfaf6', stone: '#c9c2b2', glass: '#9fc0dc', window: '#ffcf70', windowOff: '#4a4f57', windowGlow: 0.7, glow: 0 },
+	dark: { bg: '#0a0b0d', hemiSky: '#c4c8d2', hemiGround: '#2a2c31', hemi: 1.8, sun: '#ffffff', ground: '#33363d', wall: '#e3e6ec', stone: '#6a6f7a', glass: '#7fa3cc', window: '#ffc35a', windowOff: '#1b1f26', windowGlow: 1.8, glow: 0.32 },
+}
+const STATUS = { running: '#10b981', idle: '#7c8594', error: '#ef4444', spawning: '#f59e0b' }
+const GOLD = '#d4a843'
+const TILE = 1.1
+
+const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0.05, ...extra })
+
+const makeMats = (p) => ({
+	wall: std(p.wall, { emissive: p.wall, emissiveIntensity: p.glow }),
+	stone: std(p.stone, { roughness: 0.95, emissive: p.stone, emissiveIntensity: p.glow * 0.5 }),
+	glass: std(p.glass, { metalness: 0.5, roughness: 0.2 }),
+	gold: std(GOLD, { metalness: 0.6, roughness: 0.35 }),
+	windowLit: std(p.window, { emissive: p.window, emissiveIntensity: p.windowGlow }),
+	windowOff: std(p.windowOff, { roughness: 0.5 }),
+	windowErr: std(STATUS.error, { emissive: STATUS.error, emissiveIntensity: 1 }),
+	glassClear: new THREE.MeshStandardMaterial({ color: p.glass, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.38, depthWrite: false }),
+	beam: new THREE.MeshBasicMaterial({ color: p.window, transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide }),
+	smoke: std(p.wall, { transparent: true, opacity: 0.8, roughness: 1, emissive: p.wall, emissiveIntensity: p.glow }),
+	status: Object.fromEntries(Object.entries(STATUS).map(([k, c]) => [k, std(c, { emissive: c, emissiveIntensity: k === 'idle' ? 0.1 : 0.9 })])),
+})
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(Math.min(2, devicePixelRatio))
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
+document.body.appendChild(renderer.domElement)
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 400)
+const controls = new OrbitControls(camera, renderer.domElement)
+const labels = document.getElementById('labels')
+
+const index = await (await fetch('./index.json')).json()
+const specs = {}
+for (const kind of Object.keys(index)) specs[kind] = await Promise.all(index[kind].map(async name => (await fetch(`./${kind}/${name}`)).json()))
+
+let scene, handles = [], anchors = []
+
+const hexTile = (mats, radius) => {
+	const tile = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.12, 6), std(PALETTES[view.theme].ground))
+	tile.position.y = -0.06
+	tile.receiveShadow = true
+	return tile
+}
+
+const rebuild = () => {
+	document.body.classList.toggle('light', view.theme === 'light')
+	document.querySelectorAll('header button').forEach(b => b.classList.toggle('on', [view.kind, view.state, view.theme].includes(b.dataset.kind || b.dataset.state || b.dataset.theme)))
+	const p = PALETTES[view.theme]
+	const mats = makeMats(p)
+	const tint = std(view.color, { roughness: 0.6, emissive: view.color, emissiveIntensity: p.glow })
+	scene = new THREE.Scene()
+	scene.background = new THREE.Color(p.bg)
+	scene.add(new THREE.HemisphereLight(p.hemiSky, p.hemiGround, p.hemi))
+	const sun = new THREE.DirectionalLight(p.sun, 2.4)
+	sun.castShadow = true
+	sun.shadow.mapSize.set(4096, 4096)
+	scene.add(sun)
+	handles = []
+	anchors = []
+	labels.innerHTML = ''
+	const list = specs[view.kind].filter(s => !view.only.length || view.only.includes(s.id))
+	const wide = view.kind === 'hq' ? 7.4 : view.kind === 'bases' ? 3.6 : 2.7
+	const cols = view.cols || Math.max(1, Math.min(list.length, Math.ceil(Math.sqrt(list.length * 1.9))))
+	const rows = Math.ceil(list.length / cols)
+	const add = (nodes, state, x, z, scale) => {
+		const handle = buildLook(nodes, mats)
+		handle.set(state)
+		handle.object.position.set(x, 0, z)
+		handle.object.scale.set(scale[0], scale[1], scale[2])
+		scene.add(handle.object)
+		handles.push(handle)
+	}
+	list.forEach((spec, i) => {
+		const x = ((i % cols) - (cols - 1) / 2) * wide
+		const z = (Math.floor(i / cols) - (rows - 1) / 2) * wide
+		const level = view.level || (view.kind === 'bases' ? (i % 3) + 1 : 1)
+		if (spec.kind === 'worker') {
+			const st = spec.stance || { standing: 1.3, docked: 0.85, width: 1.3 }
+			const tile = hexTile(mats, TILE * 0.98)
+			tile.position.x = x; tile.position.z = z
+			scene.add(tile)
+			add(lookNodes(spec), { status: view.state, accent: view.state === 'idle' ? mats.stone : tint }, x, z, [st.width, view.state === 'idle' ? st.docked : st.standing, st.width])
+		} else if (spec.kind === 'base') {
+			const tile = hexTile(mats, TILE * 1.6)
+			tile.position.x = x; tile.position.z = z
+			scene.add(tile)
+			add(lookNodes(spec), { status: view.state, accent: tint, level }, x, z, [1.25, 1.25, 1.25])
+		} else {
+			const step = TILE * Math.sqrt(3)
+			const state = { status: view.state, accent: mats.gold }
+			const spots = [[0, 0], ...[0, 3, 1, 4, 2, 5].map(k => [Math.cos(Math.PI / 3 * k) * step, Math.sin(Math.PI / 3 * k) * step])]
+			spots.forEach(([dx, dz], k) => {
+				const tile = hexTile(mats, TILE * 0.98)
+				tile.position.x = x + dx; tile.position.z = z + dz
+				scene.add(tile)
+				add(k === 0 ? lookNodes(spec) : lookNodes(spec, k - 1), state, x + dx, z + dz, [1.3, 1.3, 1.3])
+			})
+		}
+		const el = document.createElement('div')
+		el.innerHTML = `<b>${spec.label}</b><span>${spec.hint}</span>`
+		labels.appendChild(el)
+		anchors.push({ el, at: new THREE.Vector3(x, 0, z + (spec.kind === 'hq' ? 3.4 : spec.kind === 'base' ? 1.9 : 1.25)) })
+	})
+	const span = Math.max(cols * wide, rows * wide * 1.5, 4)
+	sun.position.set(span * 0.5, span, span * 0.7)
+	const cam = sun.shadow.camera
+	cam.left = -span; cam.right = span; cam.top = span; cam.bottom = -span; cam.far = span * 4
+	cam.updateProjectionMatrix()
+	const dir = new THREE.Vector3(2.7, 2.6, 3.7).normalize()
+	camera.position.copy(dir.multiplyScalar(span * (query.get('zoom') ? 1 / Number(query.get('zoom')) : 1) * 2.05))
+	controls.target.set(0, view.kind === 'hq' ? 1.2 : 0.5, 0)
+	controls.update()
+	resize()
+}
+
+const resize = () => {
+	renderer.setSize(innerWidth, innerHeight)
+	camera.aspect = innerWidth / innerHeight
+	camera.updateProjectionMatrix()
+}
+addEventListener('resize', resize)
+
+document.querySelectorAll('header button').forEach(b => b.addEventListener('click', () => {
+	if (b.dataset.kind) view.kind = b.dataset.kind
+	if (b.dataset.state) view.state = b.dataset.state
+	if (b.dataset.theme) view.theme = b.dataset.theme
+	rebuild()
+}))
+const colorInput = document.getElementById('color')
+colorInput.value = view.color
+colorInput.addEventListener('input', () => { view.color = colorInput.value; rebuild() })
+
+rebuild()
+const clock = new THREE.Clock()
+const projected = new THREE.Vector3()
+const frame = () => {
+	const t = view.time === null ? clock.getElapsedTime() : view.time
+	handles.forEach(h => h.update(t))
+	controls.update()
+	renderer.render(scene, camera)
+	anchors.forEach(({ el, at }) => {
+		projected.copy(at).project(camera)
+		el.style.left = `${(projected.x + 1) / 2 * innerWidth}px`
+		el.style.top = `${(1 - projected.y) / 2 * innerHeight}px`
+	})
+	document.body.dataset.ready = '1'
+	requestAnimationFrame(frame)
+}
+frame()
+</script>
+</body>

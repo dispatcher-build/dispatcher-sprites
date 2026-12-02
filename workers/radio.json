@@ -1,0 +1,19 @@
+{
+	"author": "dispatcher-build",
+	"id": "radio",
+	"kind": "worker",
+	"label": "Radio mast",
+	"hint": "Rings pulse from its tip while it works",
+	"group": "Watching and listening",
+	"parts": [
+		{ "shape": "roundBox", "mat": "stone", "p": [0,0.025,0], "s": [0.7,0.05,0.56] },
+		{ "shape": "roundBox", "mat": "wall", "p": [0,0.16,0], "s": [0.52,0.22,0.4] },
+		{ "shape": "roundBox", "mat": "window", "p": [0,0.17,0], "s": [0.53,0.07,0.41] },
+		{ "shape": "roundBox", "mat": "accent", "p": [0,0.29,0], "s": [0.56,0.04,0.44] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0,0.8,0], "s": [0.1,1,0.1], "sides": 4, "top": 0.12 },
+		{ "shape": "ring", "mat": "accent", "p": [0,0.62,0], "s": [0.085,0.5,0.085] },
+		{ "shape": "ring", "mat": "accent", "p": [0,0.96,0], "s": [0.055,0.4,0.055] },
+		{ "shape": "ball", "mat": "lamp", "p": [0,1.32,0], "s": 0.035, "shadow": false },
+		{ "shape": "ring", "mat": "beam", "p": [0,1.32,0], "s": 0.06, "when": "working", "repeat": {"count": 3}, "anim": {"type": "rise", "speed": 0.6, "to": [0,0,0], "grow": 7} }
+	]
+}

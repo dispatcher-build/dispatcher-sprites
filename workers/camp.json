@@ -1,0 +1,23 @@
+{
+	"author": "dispatcher-build",
+	"id": "camp",
+	"kind": "worker",
+	"label": "Camp",
+	"hint": "Its fire flickers while it works",
+	"group": "Just for fun",
+	"parts": [
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.03,0], "s": [0.5,0.06,0.5] },
+		{ "p": [-0.12,0.06,-0.08], "r": [0,28,0], "parts": [
+			{ "shape": "wedge", "mat": "accent", "s": [0.54,0.42,0.5] },
+			{ "shape": "wedge", "mat": "dark", "p": [0,0,0.245], "s": [0.2,0.28,0.02] },
+			{ "shape": "cylinder", "mat": "stone", "p": [0,0.46,0.25], "s": [0.008,0.12,0.008] }
+		] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0.24,0.085,0.22], "s": [0.022,0.2,0.022], "r": [90,0,30] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0.24,0.085,0.22], "s": [0.022,0.2,0.022], "r": [90,0,-40] },
+		{ "shape": "ball", "mat": "dark", "p": [0.24,0.1,0.22], "s": 0.035, "when": "idle" },
+		{ "shape": "cone", "mat": "lit", "p": [0.24,0.19,0.22], "s": [0.06,0.18,0.06], "when": "working", "shadow": false, "anim": {"type": "pulse", "speed": 9, "amount": 0.18} },
+		{ "shape": "cone", "mat": "gold", "p": [0.26,0.15,0.24], "s": [0.035,0.1,0.035], "when": "working", "shadow": false, "phase": 0.4, "anim": {"type": "pulse", "speed": 11, "amount": 0.2} },
+		{ "shape": "ball", "mat": "lit", "p": [0.24,0.26,0.22], "s": 0.012, "when": "working", "shadow": false, "repeat": {"count": 3}, "anim": {"type": "rise", "speed": 0.9, "to": [0.04,0.34,0]} },
+		{ "shape": "cylinder", "mat": "stone", "p": [0.02,0.09,0.36], "s": [0.05,0.16,0.05], "r": [0,0,90] }
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"author": "dispatcher-build",
+	"id": "hourglass",
+	"kind": "worker",
+	"label": "Hourglass",
+	"hint": "Its sand runs while it works",
+	"group": "Schedules and processing",
+	"parts": [
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.03,0], "s": [0.4,0.06,0.4] },
+		{ "p": [0,0.06,0], "parts": [
+			{ "shape": "cylinder", "mat": "accent", "p": [0,0.03,0], "s": [0.28,0.06,0.28] },
+			{ "shape": "cylinder", "mat": "accent", "p": [0,0.93,0], "s": [0.28,0.06,0.28] },
+			{ "shape": "cylinder", "mat": "stone", "p": [0,0.48,0], "s": [0.015,0.86,0.015], "repeat": {"count": 3, "radius": 0.25} },
+			{ "shape": "cone", "mat": "gold", "p": [0,0.16,0], "s": [0.17,0.2,0.17] },
+			{ "shape": "cone", "mat": "gold", "p": [0,0.63,0], "s": [0.13,0.2,0.13], "r": [180,0,0] },
+			{ "shape": "ball", "mat": "gold", "p": [0,0.52,0], "s": 0.014, "when": "working", "repeat": {"count": 4}, "anim": {"type": "rise", "speed": 1.6, "to": [0,-0.26,0]} },
+			{ "shape": "lathe", "mat": "clear", "points": [[0,0.06],[0.22,0.06],[0.22,0.2],[0.03,0.48],[0.22,0.76],[0.22,0.9],[0,0.9]] }
+		] }
+	]
+}

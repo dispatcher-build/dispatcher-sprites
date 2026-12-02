@@ -1,0 +1,41 @@
+{
+	"author": "dispatcher-build",
+	"id": "ziggurat",
+	"kind": "base",
+	"label": "Ziggurat",
+	"hint": "A stepped pyramid that gains a step as the base grows",
+	"parts": [
+		{ "shape": "box", "mat": "stone", "p": [0,0.07,0], "s": [1.4,0.14,1.4] },
+		{ "shape": "box", "mat": "wall", "p": [0,0.32,0], "s": [1.16,0.36,1.16] },
+		{ "shape": "box", "mat": "wall", "p": [0,0.66,0], "s": [0.88,0.32,0.88] },
+		{ "shape": "box", "mat": "accent", "p": [0,0.5,0], "s": [1.2,0.035,1.2] },
+		{ "shape": "box", "mat": "accent", "p": [0,0.82,0], "s": [0.92,0.035,0.92] },
+		{ "shape": "box", "mat": "stone", "p": [0,0.34,0.62], "s": [0.26,0.4,0.2], "r": [-38,0,0] },
+		{ "shape": "box", "mat": "stone", "p": [0,0.68,0.46], "s": [0.22,0.36,0.18], "r": [-38,0,0] },
+		{ "p": [0,0,0], "minLevel": 1, "maxLevel": 1, "parts": [
+			{ "shape": "box", "mat": "wall", "p": [0,1,0], "s": [0.5,0.34,0.5] },
+			{ "shape": "box", "mat": "window", "p": [0,0.98,0.252], "s": [0.16,0.22,0.02] },
+			{ "shape": "box", "mat": "accent", "p": [0,1.19,0], "s": [0.6,0.05,0.6] },
+			{ "shape": "ball", "mat": "gold", "p": [0,1.3,0], "s": 0.07 },
+			{ "shape": "cone", "mat": "lit", "p": [0,1.43,0], "s": [0.05,0.16,0.05], "when": "working", "shadow": false, "anim": {"type": "pulse", "speed": 9, "amount": 0.18} }
+		] },
+		{ "p": [0,0.3,0], "minLevel": 2, "maxLevel": 2, "parts": [
+			{ "shape": "box", "mat": "wall", "p": [0,1,0], "s": [0.5,0.34,0.5] },
+			{ "shape": "box", "mat": "window", "p": [0,0.98,0.252], "s": [0.16,0.22,0.02] },
+			{ "shape": "box", "mat": "accent", "p": [0,1.19,0], "s": [0.6,0.05,0.6] },
+			{ "shape": "ball", "mat": "gold", "p": [0,1.3,0], "s": 0.07 },
+			{ "shape": "cone", "mat": "lit", "p": [0,1.43,0], "s": [0.05,0.16,0.05], "when": "working", "shadow": false, "anim": {"type": "pulse", "speed": 9, "amount": 0.18} }
+		] },
+		{ "p": [0,0.56,0], "minLevel": 3, "maxLevel": 3, "parts": [
+			{ "shape": "box", "mat": "wall", "p": [0,1,0], "s": [0.5,0.34,0.5] },
+			{ "shape": "box", "mat": "window", "p": [0,0.98,0.252], "s": [0.16,0.22,0.02] },
+			{ "shape": "box", "mat": "accent", "p": [0,1.19,0], "s": [0.6,0.05,0.6] },
+			{ "shape": "ball", "mat": "gold", "p": [0,1.3,0], "s": 0.07 },
+			{ "shape": "cone", "mat": "lit", "p": [0,1.43,0], "s": [0.05,0.16,0.05], "when": "working", "shadow": false, "anim": {"type": "pulse", "speed": 9, "amount": 0.18} }
+		] },
+		{ "shape": "box", "mat": "wall", "p": [0,0.98,0], "s": [0.66,0.3,0.66], "minLevel": 2 },
+		{ "shape": "box", "mat": "accent", "p": [0,1.13,0], "s": [0.7,0.035,0.7], "minLevel": 2 },
+		{ "shape": "box", "mat": "wall", "p": [0,1.26,0], "s": [0.5,0.26,0.5], "minLevel": 3 },
+		{ "shape": "box", "mat": "accent", "p": [0,1.39,0], "s": [0.54,0.035,0.54], "minLevel": 3 }
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"author": "dispatcher-build",
+	"id": "crystal",
+	"kind": "worker",
+	"label": "Crystal",
+	"hint": "It floats and turns while it works",
+	"group": "Just for fun",
+	"parts": [
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.06,0], "s": [0.42,0.12,0.42], "sides": 6, "top": 0.8 },
+		{ "shape": "cone", "mat": "accent", "p": [0.24,0.2,0.1], "s": [0.06,0.22,0.06], "sides": 5, "r": [0,0,-18] },
+		{ "shape": "cone", "mat": "accent", "p": [-0.22,0.18,-0.08], "s": [0.05,0.18,0.05], "sides": 5, "r": [0,0,20] },
+		{ "shape": "cone", "mat": "accent", "p": [-0.06,0.17,0.26], "s": [0.04,0.14,0.04], "sides": 5, "r": [16,0,0] },
+		{ "p": [0,0.7,0], "anim": [{"type": "spin", "speed": 0.8},{"type": "bob", "speed": 1.6, "distance": 0.05}], "parts": [
+			{ "shape": "cone", "mat": "accent", "p": [0,0.2,0], "s": [0.2,0.52,0.2], "sides": 6 },
+			{ "shape": "cone", "mat": "accent", "p": [0,-0.17,0], "s": [0.2,0.22,0.2], "sides": 6, "r": [180,0,0] }
+		] },
+		{ "shape": "ball", "mat": "lit", "p": [0,0.72,0], "s": 0.03, "when": "working", "shadow": false, "repeat": {"count": 2}, "anim": {"type": "orbit", "speed": 2, "radius": 0.34} }
+	]
+}

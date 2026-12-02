@@ -1,0 +1,42 @@
+{
+	"author": "dispatcher-build",
+	"id": "pagoda",
+	"kind": "base",
+	"label": "Great pagoda",
+	"hint": "A tiered pagoda that gains a tier as the base grows",
+	"parts": [
+		{ "shape": "box", "mat": "stone", "p": [0,0.07,0], "s": [1.3,0.14,1.3] },
+		{ "shape": "box", "mat": "wall", "p": [0,0.42,0], "s": [0.9,0.56,0.9] },
+		{ "shape": "box", "mat": "window", "p": [0,0.44,0], "s": [0.91,0.12,0.3] },
+		{ "shape": "box", "mat": "window", "p": [0,0.44,0], "s": [0.3,0.12,0.91] },
+		{ "shape": "cone", "mat": "accent", "p": [0,0.84,0], "s": [0.98,0.3,0.98], "sides": 4 },
+		{ "shape": "box", "mat": "wall", "p": [0,1.08,0], "s": [0.66,0.4,0.66] },
+		{ "shape": "box", "mat": "window", "p": [0,1.1,0], "s": [0.67,0.1,0.22] },
+		{ "shape": "box", "mat": "window", "p": [0,1.1,0], "s": [0.22,0.1,0.67] },
+		{ "shape": "cone", "mat": "accent", "p": [0,1.4,0], "s": [0.76,0.26,0.76], "sides": 4 },
+		{ "p": [0,0,0], "minLevel": 2, "parts": [
+			{ "shape": "box", "mat": "wall", "p": [0,1.62,0], "s": [0.48,0.34,0.48] },
+			{ "shape": "box", "mat": "window", "p": [0,1.64,0], "s": [0.49,0.09,0.16] },
+			{ "shape": "box", "mat": "window", "p": [0,1.64,0], "s": [0.16,0.09,0.49] },
+			{ "shape": "cone", "mat": "accent", "p": [0,1.9,0], "s": [0.58,0.24,0.58], "sides": 4 }
+		] },
+		{ "p": [0,0,0], "minLevel": 3, "parts": [
+			{ "shape": "box", "mat": "wall", "p": [0,2.1,0], "s": [0.34,0.3,0.34] },
+			{ "shape": "box", "mat": "window", "p": [0,2.12,0], "s": [0.35,0.08,0.12] },
+			{ "shape": "cone", "mat": "accent", "p": [0,2.37,0], "s": [0.44,0.26,0.44], "sides": 4 }
+		] },
+		{ "shape": "cylinder", "mat": "gold", "p": [0,1.73,0], "s": [0.015,0.4,0.015], "minLevel": 1, "maxLevel": 1 },
+		{ "shape": "ball", "mat": "gold", "p": [0,1.95,0], "s": 0.045, "minLevel": 1, "maxLevel": 1 },
+		{ "shape": "ring", "mat": "gold", "p": [0,1.69,0], "s": [0.07,0.5,0.07], "minLevel": 1, "maxLevel": 1 },
+		{ "shape": "cylinder", "mat": "gold", "p": [0,2.22,0], "s": [0.015,0.4,0.015], "minLevel": 2, "maxLevel": 2 },
+		{ "shape": "ball", "mat": "gold", "p": [0,2.44,0], "s": 0.045, "minLevel": 2, "maxLevel": 2 },
+		{ "shape": "ring", "mat": "gold", "p": [0,2.18,0], "s": [0.07,0.5,0.07], "minLevel": 2, "maxLevel": 2 },
+		{ "shape": "cylinder", "mat": "gold", "p": [0,2.7,0], "s": [0.015,0.4,0.015], "minLevel": 3, "maxLevel": 3 },
+		{ "shape": "ball", "mat": "gold", "p": [0,2.92,0], "s": 0.045, "minLevel": 3, "maxLevel": 3 },
+		{ "shape": "ring", "mat": "gold", "p": [0,2.66,0], "s": [0.07,0.5,0.07], "minLevel": 3, "maxLevel": 3 },
+		{ "p": [0,0.72,0], "repeat": {"count": 4, "radius": 0.92, "start": 45}, "anim": {"type": "sway", "axis": "x", "speed": 2, "amount": 12}, "parts": [
+			{ "shape": "cylinder", "mat": "stone", "p": [0,-0.05,0], "s": [0.006,0.1,0.006] },
+			{ "shape": "ball", "mat": "window", "p": [0,-0.13,0], "s": 0.05 }
+		] }
+	]
+}

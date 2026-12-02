@@ -1,0 +1,21 @@
+{
+	"author": "dispatcher-build",
+	"id": "pumpjack",
+	"kind": "worker",
+	"label": "Pump jack",
+	"hint": "Its arm nods while it works",
+	"group": "Data and moving things",
+	"parts": [
+		{ "shape": "roundBox", "mat": "stone", "p": [0,0.025,0], "s": [0.98,0.05,0.42] },
+		{ "shape": "cylinder", "mat": "wall", "p": [0.04,0.3,0], "s": [0.13,0.5,0.13], "sides": 4, "top": 0.3 },
+		{ "p": [0.04,0.58,0], "anim": {"type": "sway", "axis": "z", "speed": 2, "amount": 13}, "parts": [
+			{ "shape": "box", "mat": "accent", "s": [0.72,0.05,0.06] },
+			{ "shape": "roundBox", "mat": "accent", "p": [0.36,-0.05,0], "s": [0.09,0.2,0.07] },
+			{ "shape": "roundBox", "mat": "stone", "p": [-0.33,-0.06,0], "s": [0.13,0.15,0.11] }
+		] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0.4,0.11,0], "s": [0.04,0.14,0.04] },
+		{ "shape": "cylinder", "mat": "dark", "p": [0.4,0.3,0], "s": [0.008,0.36,0.008] },
+		{ "shape": "roundBox", "mat": "wall", "p": [-0.32,0.13,0], "s": [0.2,0.16,0.22] },
+		{ "shape": "ball", "mat": "lamp", "p": [-0.32,0.24,0], "s": 0.03, "shadow": false }
+	]
+}

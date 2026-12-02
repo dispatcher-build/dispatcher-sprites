@@ -1,0 +1,22 @@
+{
+	"author": "dispatcher-build",
+	"id": "balloon",
+	"kind": "worker",
+	"label": "Balloon",
+	"hint": "It floats above its pad while it works",
+	"group": "Growth and outreach",
+	"stance": {"standing": 1.15, "docked": 0.8, "width": 1.15},
+	"parts": [
+		{ "shape": "cylinder", "mat": "stone", "p": [0,0.03,0], "s": [0.42,0.06,0.42] },
+		{ "p": [0,0.1,0], "anim": {"type": "bob", "speed": 1.2, "distance": 0.06}, "parts": [
+			{ "shape": "roundBox", "mat": "stone", "p": [0,0.08,0], "s": [0.17,0.13,0.17] },
+			{ "shape": "cylinder", "mat": "dark", "p": [0,0.26,0], "s": [0.004,0.26,0.004], "repeat": {"count": 4, "radius": 0.075, "start": 45} },
+			{ "shape": "lathe", "mat": "accent", "points": [[0,0.36],[0.07,0.36],[0.2,0.5],[0.32,0.68],[0.38,0.88],[0.36,1.02],[0.27,1.14],[0.12,1.21],[0,1.22]] },
+			{ "shape": "ring", "mat": "wall", "p": [0,0.88,0], "s": [0.378,0.35,0.378] },
+			{ "shape": "ring", "mat": "wall", "p": [0,1.14,0], "s": [0.272,0.35,0.272] },
+			{ "shape": "ring", "mat": "wall", "p": [0,0.68,0], "s": [0.322,0.35,0.322] },
+			{ "shape": "ring", "mat": "stone", "p": [0,0.36,0], "s": [0.07,0.4,0.07] },
+			{ "shape": "cone", "mat": "lit", "p": [0,0.3,0], "s": [0.03,0.09,0.03], "when": "working", "shadow": false, "anim": {"type": "pulse", "speed": 14, "amount": 0.25} }
+		] }
+	]
+}

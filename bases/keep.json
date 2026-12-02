@@ -1,0 +1,41 @@
+{
+	"author": "dispatcher-build",
+	"id": "keep",
+	"kind": "base",
+	"label": "Keep",
+	"hint": "A castle keep that gains a tower as the base grows",
+	"parts": [
+		{ "shape": "lathe", "mat": "stone", "points": [[0,0],[0.84,0],[0.8,0.14],[0,0.14]] },
+		{ "shape": "box", "mat": "wall", "p": [0,0.64,0], "s": [0.96,1,0.96] },
+		{ "shape": "box", "mat": "window", "p": [0,0.72,0], "s": [0.97,0.1,0.26] },
+		{ "shape": "box", "mat": "window", "p": [0,0.72,0], "s": [0.26,0.1,0.97] },
+		{ "shape": "roundBox", "mat": "dark", "p": [0,0.36,0.475], "s": [0.26,0.44,0.04] },
+		{ "shape": "box", "mat": "stone", "p": [0,1.17,0], "s": [1.04,0.07,1.04] },
+		{ "repeat": {"count": 4, "radius": 0.66, "start": 45}, "parts": [
+			{ "shape": "cylinder", "mat": "wall", "p": [0,0.84,0], "s": [0.19,1.4,0.19] },
+			{ "shape": "ring", "mat": "stone", "p": [0,1.5,0], "s": [0.2,0.8,0.2] },
+			{ "shape": "cone", "mat": "accent", "p": [0,1.76,0], "s": [0.25,0.44,0.25] }
+		] },
+		{ "shape": "cone", "mat": "accent", "p": [0,1.42,0], "s": [0.74,0.44,0.74], "sides": 4, "maxLevel": 1 },
+		{ "shape": "box", "mat": "wall", "p": [0,1.5,0], "s": [0.56,0.62,0.56], "minLevel": 2 },
+		{ "shape": "box", "mat": "window", "p": [0,1.56,0], "s": [0.57,0.09,0.2], "minLevel": 2 },
+		{ "shape": "box", "mat": "window", "p": [0,1.56,0], "s": [0.2,0.09,0.57], "minLevel": 2 },
+		{ "shape": "cone", "mat": "accent", "p": [0,2.03,0], "s": [0.5,0.46,0.5], "sides": 4, "minLevel": 2, "maxLevel": 2 },
+		{ "shape": "box", "mat": "stone", "p": [0,1.83,0], "s": [0.62,0.06,0.62], "minLevel": 3 },
+		{ "shape": "cylinder", "mat": "wall", "p": [0,2.16,0], "s": [0.2,0.62,0.2], "minLevel": 3 },
+		{ "shape": "cylinder", "mat": "window", "p": [0,2.2,0], "s": [0.204,0.08,0.204], "minLevel": 3 },
+		{ "shape": "cone", "mat": "accent", "p": [0,2.7,0], "s": [0.27,0.5,0.27], "minLevel": 3 },
+		{ "shape": "cylinder", "mat": "stone", "p": [0,1.9000000000000001,0], "s": [0.012,0.6,0.012], "maxLevel": 1 },
+		{ "p": [0,2.18,0], "maxLevel": 1, "anim": {"type": "sway", "axis": "y", "speed": 2.4, "amount": 20}, "parts": [
+			{ "shape": "flag", "mat": "accent", "s": 0.42 }
+		] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0,2.5,0], "s": [0.012,0.6,0.012], "minLevel": 2, "maxLevel": 2 },
+		{ "p": [0,2.7800000000000002,0], "minLevel": 2, "maxLevel": 2, "anim": {"type": "sway", "axis": "y", "speed": 2.4, "amount": 20}, "parts": [
+			{ "shape": "flag", "mat": "accent", "s": 0.42 }
+		] },
+		{ "shape": "cylinder", "mat": "stone", "p": [0,3.1999999999999997,0], "s": [0.012,0.6,0.012], "minLevel": 3 },
+		{ "p": [0,3.48,0], "minLevel": 3, "anim": {"type": "sway", "axis": "y", "speed": 2.4, "amount": 20}, "parts": [
+			{ "shape": "flag", "mat": "accent", "s": 0.42 }
+		] }
+	]
+}
