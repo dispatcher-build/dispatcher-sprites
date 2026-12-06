@@ -1,0 +1,19 @@
+{
+	"author": "dispatcher-build",
+	"id": "chess-queen",
+	"kind": "worker",
+	"label": "Queen",
+	"hint": "Her crown turns while she works",
+	"group": "Chess set",
+	"parts": [
+		{"shape": "lathe", "mat": "stone", "points": [[0, 0], [0.34, 0], [0.34, 0.05], [0.31000000000000005, 0.08], [0, 0.08]]},
+		{"shape": "lathe", "mat": "wall", "points": [[0, 0], [0.29, 0], [0.23, 0.08], [0.12, 0.26], [0.09, 0.8], [0.18, 0.86], [0.18, 0.9], [0, 0.9]], "p": [0, 0.08, 0]},
+		{"shape": "ring", "mat": "accent", "p": [0, 0.96, 0], "s": [0.18, 0.7, 0.18]},
+		{"shape": "ring", "mat": "accent", "p": [0, 0.4, 0], "s": [0.115, 0.6, 0.115]},
+		{ "p": [0, 0.98, 0], "anim": {"type": "spin", "speed": 1.0}, "parts": [
+			{"shape": "lathe", "mat": "wall", "points": [[0, 0], [0.1, 0], [0.19, 0.17], [0.14, 0.13], [0, 0.1]]},
+			{"shape": "ball", "mat": "gold", "p": [0, 0.19, 0], "s": 0.032, "repeat": {"count": 8, "radius": 0.18}}
+		] },
+		{"shape": "ball", "mat": "gold", "p": [0, 1.14, 0], "s": 0.055}
+	]
+}

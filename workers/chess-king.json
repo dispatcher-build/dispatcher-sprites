@@ -1,0 +1,20 @@
+{
+	"author": "dispatcher-build",
+	"id": "chess-king",
+	"kind": "worker",
+	"label": "King",
+	"hint": "His cross turns while he works",
+	"group": "Chess set",
+	"parts": [
+		{"shape": "lathe", "mat": "stone", "points": [[0, 0], [0.35, 0], [0.35, 0.05], [0.31999999999999995, 0.08], [0, 0.08]]},
+		{"shape": "lathe", "mat": "wall", "points": [[0, 0], [0.3, 0], [0.24, 0.08], [0.13, 0.28], [0.1, 0.86], [0.19, 0.92], [0.19, 0.96], [0, 0.96]], "p": [0, 0.08, 0]},
+		{"shape": "ring", "mat": "accent", "p": [0, 1.02, 0], "s": [0.19, 0.7, 0.19]},
+		{"shape": "ring", "mat": "accent", "p": [0, 0.42, 0], "s": [0.125, 0.6, 0.125]},
+		{"shape": "lathe", "mat": "wall", "points": [[0, 1.04], [0.11, 1.04], [0.17, 1.2], [0.1, 1.24], [0, 1.25]]},
+		{"shape": "ring", "mat": "gold", "p": [0, 1.2, 0], "s": [0.168, 0.6, 0.168]},
+		{ "p": [0, 1.25, 0], "anim": {"type": "spin", "speed": 1.2}, "parts": [
+			{"shape": "box", "mat": "gold", "p": [0, 0.1, 0], "s": [0.04, 0.2, 0.04]},
+			{"shape": "box", "mat": "gold", "p": [0, 0.12, 0], "s": [0.13, 0.04, 0.04]}
+		] }
+	]
+}
