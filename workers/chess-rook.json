@@ -1,0 +1,17 @@
+{
+	"author": "dispatcher-build",
+	"id": "chess-rook",
+	"kind": "worker",
+	"label": "Rook",
+	"hint": "Its battlements turn while it works",
+	"group": "Chess set",
+	"parts": [
+		{"shape": "lathe", "mat": "stone", "points": [[0, 0], [0.33, 0], [0.33, 0.05], [0.30000000000000004, 0.08], [0, 0.08]]},
+		{"shape": "lathe", "mat": "wall", "points": [[0, 0], [0.28, 0], [0.22, 0.08], [0.17, 0.2], [0.15, 0.6], [0.23, 0.67], [0.23, 0.82], [0, 0.82]], "p": [0, 0.08, 0]},
+		{"shape": "ring", "mat": "accent", "p": [0, 0.71, 0], "s": [0.2, 0.8, 0.2]},
+		{"shape": "roundBox", "mat": "window", "p": [0, 0.46, 0.155], "s": [0.06, 0.14, 0.03]},
+		{ "p": [0, 0.95, 0], "anim": {"type": "spin", "speed": 0.8}, "parts": [
+			{"shape": "box", "mat": "wall", "p": [0, 0, 0], "s": [0.11, 0.11, 0.07], "repeat": {"count": 6, "radius": 0.195}}
+		] }
+	]
+}

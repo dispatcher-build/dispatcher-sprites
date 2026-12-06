@@ -1,0 +1,18 @@
+{
+	"author": "dispatcher-build",
+	"id": "chess-bishop",
+	"kind": "worker",
+	"label": "Bishop",
+	"hint": "It leans side to side while it works",
+	"group": "Chess set",
+	"parts": [
+		{"shape": "lathe", "mat": "stone", "points": [[0, 0], [0.31, 0], [0.31, 0.05], [0.28, 0.08], [0, 0.08]]},
+		{ "p": [0, 0.08, 0], "anim": {"type": "sway", "axis": "z", "speed": 1.8, "amount": 6}, "parts": [
+			{"shape": "lathe", "mat": "wall", "points": [[0, 0], [0.26, 0], [0.2, 0.08], [0.11, 0.22], [0.08, 0.58], [0.16, 0.63], [0.16, 0.67], [0, 0.67]]},
+			{"shape": "ring", "mat": "accent", "p": [0, 0.65, 0], "s": [0.16, 0.7, 0.16]},
+			{"shape": "lathe", "mat": "wall", "points": [[0, 0.67], [0.1, 0.67], [0.145, 0.8], [0.11, 0.95], [0, 1.04]]},
+			{"shape": "box", "mat": "dark", "p": [0.05, 0.9, 0.1], "s": [0.16, 0.025, 0.1], "r": [0, 0, 40]},
+			{"shape": "ball", "mat": "gold", "p": [0, 1.07, 0], "s": 0.04}
+		] }
+	]
+}

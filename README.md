@@ -24,6 +24,11 @@ The buttons switch between workers, bases and HQ, working / idle / error, and th
 dark and light themes. The colour box sets the base colour. Drag to turn the view.
 `?only=forge,rocket` shows just those sprites.
 
+## Use your own
+
+In Dispatcher, open a worker on the 3D map, choose `Change building`, then
+`Add your own` and pick your JSON file. It is checked and added to your map only.
+
 ## Share one
 
 1. Copy the closest existing file to `workers/<your-id>.json` (or `bases/`, `hq/`).
